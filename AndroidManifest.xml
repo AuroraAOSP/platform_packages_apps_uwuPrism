@@ -18,11 +18,18 @@
     package="org.uwuaosp.prism">
 
     <uses-permission android:name="android.permission.READ_LOGS" />
+    <uses-permission android:name="android.permission.UPDATE_FONTS" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
 
     <permission
         android:name="org.uwuaosp.prism.permission.CAPTURE"
         android:protectionLevel="signature" />
+
+    <uses-permission android:name="org.prismengine.permission.READ_ACTIVE_THEME" />
+
+    <queries>
+        <provider android:authorities="org.prismengine.studio.theme" />
+    </queries>
 
     <application
         android:allowBackup="false"

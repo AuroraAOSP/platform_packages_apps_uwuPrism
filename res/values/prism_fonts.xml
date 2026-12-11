@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="prism_font_title">System font</string>
+    <string name="prism_font_import">Import font</string>
+    <string name="prism_font_import_summary">Choose a local TTF or OTF file. Apps may need to reopen to use the font.</string>
+    <string name="prism_font_restore">Restore default font</string>
+    <string name="prism_font_success">Font updated. Reopen apps to see the change.</string>
+    <string name="prism_font_error">Could not update the system font.</string>
+</resources>

@@ -49,4 +49,10 @@
     <string name="export_failed">导出失败：%1$s</string>
     <string name="capture_failed">无法读取截图</string>
     <string name="close">关闭</string>
+    <string name="frame_screenshot">截图加边框</string>
+    <string name="frame_graphite">石墨黑</string>
+    <string name="frame_porcelain">陶瓷白</string>
+    <string name="frame_preview">带边框截图预览</string>
+    <string name="frame_save">保存图片</string>
+    <string name="framed_screenshot_saved">带边框截图已保存到 Pictures/uwuPrism</string>
 </resources>

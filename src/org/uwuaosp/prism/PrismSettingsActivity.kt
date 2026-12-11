@@ -16,10 +16,14 @@
 
 package org.uwuaosp.prism
 
+import android.content.Context
+import android.os.Process
+import android.os.UserHandle
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -95,7 +100,14 @@ class PrismSettingsActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PrismTheme {
+                var showFonts by rememberSaveable { mutableStateOf(false) }
+                if (showFonts) {
+                    BackHandler { showFonts = false }
+                    PrismFontPreferences(onBack = { showFonts = false })
+                    return@PrismTheme
+                }
                 PrismSettingsScreen(
+                    onOpenFonts = { showFonts = true },
                     onNavigateUp = ::finish,
                     onExportLogs = {
                         val timestamp = SimpleDateFormat(
@@ -115,6 +127,7 @@ class PrismSettingsActivity : ComponentActivity() {
 private fun PrismSettingsScreen(
     onNavigateUp: () -> Unit,
     onExportLogs: () -> Unit,
+    onOpenFonts: () -> Unit,
 ) {
     val context = LocalContext.current
     var gestureEnabled by remember {
@@ -132,6 +145,17 @@ private fun PrismSettingsScreen(
         showBackButton = true,
         onNavigateUp = onNavigateUp,
     ) {
+        if (Process.myUserHandle().identifier == UserHandle.USER_SYSTEM) {
+            SettingsSection(title = stringResource(R.string.prism_font_title)) {
+                item {
+                    PreferenceRow(
+                        title = stringResource(R.string.prism_font_title),
+                        onClick = onOpenFonts,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+        }
         SettingsSection(title = stringResource(R.string.category_capture)) {
             item {
                 SwitchPreferenceRow(

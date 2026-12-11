@@ -37,6 +37,12 @@
     <string name="export_pdf">PDF</string>
     <string name="export_txt">TXT</string>
     <string name="export_images">Images</string>
+    <string name="frame_screenshot">Frame screenshot</string>
+    <string name="frame_graphite">Graphite</string>
+    <string name="frame_porcelain">Porcelain</string>
+    <string name="frame_preview">Framed screenshot preview</string>
+    <string name="frame_save">Save image</string>
+    <string name="framed_screenshot_saved">Saved framed screenshot to Pictures/uwuPrism</string>
     <string name="pdf_file_name">uwuPrism.pdf</string>
     <string name="txt_file_name">uwuPrism.txt</string>
     <string name="nothing_selected">Add at least one region</string>

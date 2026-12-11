@@ -85,6 +85,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -286,6 +287,14 @@ private class CaptureController(
         }
     }
 
+    fun exportFramedScreenshot(frame: ScreenshotFrame) {
+        val source = _bitmap.value ?: return
+        runOperation {
+            saveFramedScreenshot(context, source, frame)
+            toast(context.getString(R.string.framed_screenshot_saved))
+        }
+    }
+
     fun exportDocument(type: ExportType, uri: Uri) {
         val source = _bitmap.value ?: return
         if (!validateSelections()) return
@@ -396,6 +405,18 @@ private fun CaptureScreen(
     onExportText: () -> Unit,
 ) {
     val bitmap = controller.bitmap.collectAsState().value ?: return
+    var showFrameEditor by rememberSaveable { mutableStateOf(false) }
+
+    if (showFrameEditor) {
+        ScreenshotFrameScreen(
+            source = bitmap,
+            busyMessage = controller.busyMessage,
+            onBack = { showFrameEditor = false },
+            onSave = controller::exportFramedScreenshot,
+        )
+        return
+    }
+
     BoxWithConstraints(modifier = Modifier.fillMaxSize().background(Color.Black)) {
         val imageAspectRatio = bitmap.width.toFloat() / bitmap.height
         val viewportAspectRatio = constraints.maxWidth.toFloat() / constraints.maxHeight
@@ -439,6 +460,10 @@ private fun CaptureScreen(
             onExportImages = {
                 controller.exportMenuExpanded = false
                 controller.exportImages()
+            },
+            onFrameScreenshot = {
+                controller.exportMenuExpanded = false
+                showFrameEditor = true
             },
         )
         controller.busyMessage?.let { message ->
@@ -590,6 +615,7 @@ private fun BoxScope.CaptureBottomControls(
     onExportPdf: () -> Unit,
     onExportText: () -> Unit,
     onExportImages: () -> Unit,
+    onFrameScreenshot: () -> Unit,
 ) {
     val navigationPadding = WindowInsets.navigationBars
         .asPaddingValues()
@@ -680,6 +706,10 @@ private fun BoxScope.CaptureBottomControls(
                         text = { Text(stringResource(R.string.export_images)) },
                         onClick = onExportImages,
                     )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.frame_screenshot)) },
+                        onClick = onFrameScreenshot,
+                    )
                 }
             }
         }
@@ -687,7 +717,7 @@ private fun BoxScope.CaptureBottomControls(
 }
 
 @Composable
-private fun BusyOverlay(message: String) {
+internal fun BusyOverlay(message: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="prism_font_title">系统字体</string>
+    <string name="prism_font_import">导入字体</string>
+    <string name="prism_font_import_summary">选择本地 TTF 或 OTF 文件。部分应用需要重新打开才能应用字体。</string>
+    <string name="prism_font_restore">恢复默认字体</string>
+    <string name="prism_font_success">字体已更新。重新打开应用后可看到变化。</string>
+    <string name="prism_font_error">无法更新系统字体。</string>
+</resources>
